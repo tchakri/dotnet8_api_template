@@ -1,0 +1,44 @@
+# Build artifacts
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# Files built by Visual Studio
+*.dbmdl
+*.pdb
+
+# NuGet
+**/packages/*
+*.nupkg
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Visual Studio Code
+.vscode/
+
+# Logs
+*.log
+
+# JetBrains Rider caches
+.idea/
+
+# runtime files
+*.pid
+*.seed
+
+# User-specific files
+*.dotsettings.user
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt

@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Your Name",
+  "classifications": [
+    "Web",
+    "Web API",
+    "C#",
+    "Clean Architecture",
+    "Vertical Slice"
+  ],
+  "identity": "MyTemplate.WebApi.CleanVerticalSlice",
+  "name": ".NET Clean Vertical Slice API",
+  "shortName": "dotnet8api",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "TodoApp",
+  "preferNameDirectory": true,
+  "guids": ["1F2E3D4C-5B6A-7C8D-9E0F-123456789ABC"],
+  "symbols": {
+    "apiType": {
+      "type": "parameter",
+      "datatype": "choice",
+      "choices": [
+        {
+          "choice": "Controllers",
+          "description": "Use API Controllers (Default)"
+        },
+        {
+          "choice": "minimal",
+          "description": "Use Minimal APIs"
+        }
+      ],
+      "replaces": "Controllers",
+      "defaultValue": "Controllers",
+      "displayName": "API Type"
+    },
+
+    "projectShortNameRegex": {
+      "type": "generated",
+      "generator": "regex",
+      "dataType": "string",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          {
+            "regex": "^.*\\.([^\\.]+)$",
+            "replacement": "$1"
+          }
+        ]
+      }
+    },
+
+    "projectShortName": {
+      "type": "generated",
+      "generator": "coalesce",
+      "dataType": "string",
+      "replaces": "TodoApp",
+      "fileRename": "TodoApp",
+      "parameters": {
+        "sourceVariableName": "projectShortNameRegex",
+        "fallbackVariableName": "name"
+      }
+    },
+    "fullNamespace": {
+      "type": "generated",
+      "generator": "regex",
+      "dataType": "string",
+      "replaces": "TodoAppNamespace",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          {
+            "regex": "(.*)",
+            "replacement": "$1"
+          }
+        ]
+      }
+    },
+    "safeProjectShortName": {
+      "type": "generated",
+      "generator": "regex",
+      "dataType": "string",
+      "replaces": "TodoApp",
+      "fileRename": "TodoApp",
+      "parameters": {
+        "source": "projectShortName",
+        "steps": [
+          {
+            "regex": "[^A-Za-z0-9_]",
+            "replacement": "_"
+          },
+          {
+            "regex": "^(\\d)",
+            "replacement": "_$1"
+          }
+        ]
+      }
+    },
+
+    "safeNamespace": {
+      "type": "generated",
+      "generator": "regex",
+      "dataType": "string",
+      "replaces": "TodoAppNamespace",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          {
+            "regex": "[^A-Za-z0-9._]+",
+            "replacement": "_"
+          },
+          {
+            "regex": "(^|\\.)(\\d)",
+            "replacement": "$1_$2"
+          }
+        ]
+      }
+    },
+    "enableSwagger": {
+      "type": "parameter",
+      "datatype": "bool",
+      "replaces": "EnableSwaggerFlag",
+      "defaultValue": "false",
+      "description": "Enable Swagger UI for development environment (use --enable-swagger:false to disable)"
+    }
+  },
+  "sources": [
+    {
+      "source": "./",
+      "target": "./",
+        "exclude": ["README.md", ".template.config", ".template.config/**", ".vscode", ".vscode/**", "bin", "bin/**", "obj", "obj/**", ".gitignore", ".vs", ".vs/**", "Program.cs"],
+      "rename": {
+        "ProjectReadme.md": "README.md",
+        "Program.Controllers.cs": "Program.cs",
+        "Program.Minimal.cs": "Program.cs"
+      },
+      "modifiers": [
+        {
+          "condition": "(apiType == 'Controllers')",
+          "exclude": ["**/Program.Minimal.cs"]
+        },
+        {
+          "condition": "(apiType == 'minimal')",
+          "exclude": ["**/Program.Controllers.cs"]
+        }
+      ]
+    }
+  ],
+  "forms": {
+    "ValueAfterLastDot": {
+      "identifier": "replace",
+      "pattern": "^.*\\.(?=[^\\.]+$)",
+      "replacement": ""
+    }
+  },
+  "primaryOutputs": [{ "path": "TodoApp.csproj" }, { "path": "TodoApp.sln" }],
+  "postActions": [
+    {
+      "condition": "(!skipRestore)",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [{ "text": "Run 'dotnet restore'" }],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true,
+      "args": { "files": ["TodoApp.csproj"] }
+    },
+    {
+      "condition": "(!skipBuild)",
+      "description": "Build the generated project.",
+      "manualInstructions": [{ "text": "Run 'dotnet build'" }],
+      "actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
+      "continueOnError": true,
+      "args": {
+        "executable": "dotnet",
+        "args": "build TodoApp.csproj",
+        "redirectStandardOutput": false,
+        "redirectStandardError": false
+      }
+    },
+    {
+      "condition": "(HostIdentifier == 'dotnetcli')",
+      "description": "Open the solution in the editor.",
+      "manualInstructions": [
+        {
+          "text": "Open the generated solution file (e.g. MyApp.sln) in Visual Studio or your editor"
+        }
+      ],
+      "actionId": "AC1156F7-BB77-4DB8-B28F-24EEBCCA1E5C",
+      "continueOnError": true
+    }
+  ]
+}

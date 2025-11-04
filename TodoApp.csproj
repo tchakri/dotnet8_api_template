@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>TodoApp</AssemblyName>
+    <RootNamespace>TodoAppNamespace</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Prevent compiling alternate Program files that are present for templating purposes -->
+    <Compile Remove="Program.Controllers.cs;Program.Minimal.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Swagger/OpenAPI -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+</Project>
